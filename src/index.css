@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #fbfaf7;
+  color: #171412;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #b76e79;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #b76e79;
+  outline-offset: 4px;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.background-pattern {
+  background-image:
+    linear-gradient(135deg, rgba(183, 110, 121, 0.18) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(183, 110, 121, 0.18) 25%, transparent 25%);
+  background-position: 0 0, 12px 0;
+  background-size: 24px 24px;
+}
+
+.rolling-tape {
+  overflow: hidden;
+  padding: 0 0 0.5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.rolling-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+  animation: rolling-left 42s linear infinite;
+  will-change: transform;
+}
+
+.rolling-tape:hover .rolling-track {
+  animation-play-state: paused;
+}
+
+.rolling-card {
+  width: clamp(18rem, 23vw, 26.5rem);
+  min-height: 430px;
+}
+
+@keyframes rolling-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .rolling-tape {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .rolling-track {
+    gap: 0.875rem;
+    padding-inline: 1rem;
+    animation-duration: 34s;
+  }
+
+  .rolling-card {
+    width: min(82vw, 22rem);
+    min-height: 410px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolling-tape {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rolling-track {
+    animation: none;
+  }
+}

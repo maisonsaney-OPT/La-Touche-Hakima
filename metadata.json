@@ -1,0 +1,6 @@
+{
+  "name": "La Touche Hakima",
+  "description": "Boutique de prêt-à-porter modeste, parfumerie et atelier couture à Béziers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
